@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copy Code</title>
+    <style>
+        .container {
+            width: fit-content;
+            margin: 100px auto;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        input {
+            width: 400px;
+            height: 30px;
+            font-size: 20px;
+        }
+        input::-webkit-inner-spin-button {
+            display: none;
+        }
+        .btn {
+            width: fit-content;
+            margin: 50px auto;
+            padding: 5px 10px;
+            background-color: #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <input type="number" placeholder="Put the number you want to copy">
+        <div class="btn">Save</div>
+    </div>
+    <script>
+        let input = document.querySelector('input');
+        let btn = document.querySelector('.btn');
+        if (window.localStorage.getItem('code')) {
+            navigator.clipboard.writeText(window.localStorage.getItem('code'));
+            input.value = window.localStorage.getItem('code');
+        }
+        btn.onclick = function(){
+            value = input.value;
+            window.localStorage.setItem('code',value);
+            navigator.clipboard.writeText(window.localStorage.getItem('code'));
+        }
+    </script>
+</body>
+</html>
