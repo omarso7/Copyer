@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Copy Code</title>
     <style>
+        html {
+            height: 90vb;
+        }
         .container {
             width: fit-content;
             margin: 100px auto;
@@ -39,7 +42,7 @@
         if (window.localStorage.getItem('code')) {
             navigator.clipboard.writeText(window.localStorage.getItem('code'));
             input.value = window.localStorage.getItem('code');
-            document.body.onclick = function(){
+            document.querySelector('html').onclick = function(){
                 navigator.clipboard.writeText(window.localStorage.getItem('code'));
             }
         }
