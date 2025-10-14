@@ -39,6 +39,9 @@
         if (window.localStorage.getItem('code')) {
             navigator.clipboard.writeText(window.localStorage.getItem('code'));
             input.value = window.localStorage.getItem('code');
+            document.body.onclick = function(){
+                navigator.clipboard.writeText(window.localStorage.getItem('code'));
+            }
         }
         btn.onclick = function(){
             value = input.value;
